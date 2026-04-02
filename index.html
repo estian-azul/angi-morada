@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Moraluzdo</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Georgia', serif;
+      background: radial-gradient(circle at center, #3b2f2f, #1e1515);
+      color: #f5e6c8;
+      overflow: hidden;
+    }
+
+    .container {
+      position: relative;
+      z-index: 2;
+      text-align: center;
+      padding: 50px;
+    }
+
+    h1 {
+      font-size: 3em;
+      text-shadow: 0 0 10px rgba(255, 215, 150, 0.6);
+    }
+
+    p {
+      font-size: 1.2em;
+      max-width: 700px;
+      margin: 20px auto;
+      line-height: 1.6;
+    }
+
+    iframe {
+      margin-top: 30px;
+      border: 3px solid #a67c52;
+      border-radius: 10px;
+      box-shadow: 0 0 20px rgba(255, 200, 120, 0.4);
+    }
+
+    canvas {
+      position: fixed;
+      top: 0;
+      left: 0;
+      z-index: 1;
+    }
+  </style>
+</head>
+<body>
+
+<canvas id="magicCanvas"></canvas>
+
+<div class="container">
+  <h1>Una cueva.</h1>
+    <h1>Una simple cueva, en un lugar remoto de Almoradí.</h1>
+  <p>
+      Dentro de esa cueva había un destello azul. Era algo que no había visto nunca en mi vida. 
+      Esa melodía pude identificar de qué instrumento se trataba. Era una flauta travesera. 
+      Que me estaba llamando a ir allí. 
+  </p>
+
+ <a href="https://www.youtube.com/watch?v=D30QNGpWst8" target="_blank">??? ????</a>
+
+</div>
+
+<script>
+  const canvas = document.getElementById('magicCanvas');
+  const ctx = canvas.getContext('2d');
+
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
+
+  let particles = [];
+
+  class Particle {
+    constructor() {
+      this.x = Math.random() * canvas.width;
+      this.y = Math.random() * canvas.height;
+      this.radius = Math.random() * 2 + 1;
+      this.speedY = Math.random() * 1 + 0.5;
+      this.alpha = Math.random();
+    }
+
+    update() {
+      this.y -= this.speedY;
+      if (this.y < 0) {
+        this.y = canvas.height;
+        this.x = Math.random() * canvas.width;
+      }
+    }
+
+    draw() {
+      ctx.beginPath();
+      ctx.arc(this.x, this.y, this.radius, 0, Math.PI * 2);
+      ctx.fillStyle = `rgba(255, 220, 150, ${this.alpha})`;
+      ctx.fill();
+    }
+  }
+
+  function init() {
+    for (let i = 0; i < 120; i++) {
+      particles.push(new Particle());
+    }
+  }
+
+  function animate() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    particles.forEach(p => {
+      p.update();
+      p.draw();
+    });
+    requestAnimationFrame(animate);
+  }
+
+  window.addEventListener('resize', () => {
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+  });
+
+  init();
+  animate();
+</script>
+
+</body>
+</html>
